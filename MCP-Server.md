@@ -2,7 +2,7 @@
 
 `skill-router` can run as a **Model Context Protocol** server so that hosted clients (and any MCP-capable agent) reach the exact same routing engine as the CLI.
 
-Source: [`skill-router-cli/`](https://github.com/onfire7777/universal-ai-skills-library/tree/main/skill-router-cli) (`serve` command, `internal/mcpcli`)
+Source: [`skill-router-cli/`](https://github.com/onfire7777/universal-ai-skills-library/tree/main/skill-router-cli) (`cmd/serve`)
 
 ---
 
@@ -12,7 +12,7 @@ Source: [`skill-router-cli/`](https://github.com/onfire7777/universal-ai-skills-
 skill-router serve
 ```
 
-- **Protocol:** JSON-RPC 2.0, MCP version `2024-11-05`.
+- **Protocol:** JSON-RPC 2.0 with stateless MCP `2026-07-28` discovery and legacy initialization support.
 - **Transport:** stdio (stdin/stdout). It is hand-rolled — no external MCP SDK dependency.
 - **Engine:** the same `skillservice` engine the CLI uses. There is no separate routing path, so MCP and CLI behavior are identical by construction (see [Architecture](Architecture#cli-and-mcp-are-two-faces-of-one-engine)).
 
@@ -20,13 +20,14 @@ skill-router serve
 
 ## Exposed tools
 
-The server exposes four tools — the [four canonical verbs](Architecture#the-router-first-pipeline-search--route--load):
+The server exposes five tools.
 
 | Tool | Purpose |
 |---|---|
 | `route` | Return the single best-match skill for a prompt (with the route / ambiguous / no_route decision). |
 | `search_skills` | Full-text search the corpus by query and return ranked candidates. |
-| `load_skill` | Fetch a skill's `SKILL.md` body by name. |
+| `load_skill` | Fetch the full `SKILL.md` or a UTF-8 asset by relative path. |
+| `skill_bundle` | List files and source links for a skill. |
 | `compose` | Assemble a working set, or — with the `pipeline` argument — a multi-step DAG plan. |
 
 ---

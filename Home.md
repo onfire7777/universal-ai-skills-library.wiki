@@ -2,12 +2,12 @@
 
 **One shared skill corpus. One router. Every AI agent.**
 
-The Universal AI Skills Library (UASL) is a **router-first skill system** that lets Codex, Claude, Cursor, Hermes, Paperclip, OpenCode, and many other AI agents **search, preflight-route, and load ~1,812 skills on demand** from a single shared corpus — without copying the skills into every client.
+The Universal AI Skills Library (UASL) is a **router-first skill system** that lets Codex, Claude, Cursor, Hermes, Paperclip, OpenCode, and many other AI agents **search, preflight-route, and load 1,795 skills on demand** from a single shared corpus — without copying the skills into every client.
 
 The full corpus lives once in [`skills/`](Skills-Corpus). Each AI client gets only a compact instruction file or a tiny wrapper that calls the `skill-router` CLI when — and only when — a real user prompt needs a matching skill. No corpus duplication, no context bloat.
 
 > [!NOTE]
-> This wiki documents the repository at its current state on `main`. The skill catalog is generated from [`manifest.json`](Manifest-and-Registry) (schema `v2.2.8`). Counts and numbers throughout cite that manifest and the in-repo docs.
+> This wiki documents the repository at its current state on `main`. The skill catalog is generated from [`manifest.json`](Manifest-and-Registry) (schema `v2.3.1`). Counts and numbers throughout cite that manifest and the in-repo docs.
 
 ---
 
@@ -59,9 +59,9 @@ See [Architecture](Architecture) for the full search → route → load pipeline
 
 | | |
 |---|---|
-| **Skills** | ~1,812 (18 core + 1,794 library) |
+| **Skills** | 1,795 (18 core + 1,777 library) |
 | **Router** | `skill-router` — a single Go CLI (also speaks MCP) |
-| **Contract surface** | [`manifest.json`](Manifest-and-Registry) (`v2.2.8`) |
+| **Contract surface** | [`manifest.json`](Manifest-and-Registry) (`v2.3.1`) |
 | **Architecture** | Router-first, three decoupled layers: Router · Corpus · Registry |
 | **Supported clients** | 30+ AI agents & IDE tools — [see the matrix](Agent-Support-Matrix) |
 | **Install** | `bash install.sh` (macOS/Linux/WSL) · `.\install.ps1` (Windows) |

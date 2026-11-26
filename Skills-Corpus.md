@@ -10,12 +10,25 @@ Source docs: [`docs/NORMALIZATION_REPORT.md`](https://github.com/onfire7777/univ
 
 | | |
 |---|---|
-| **Total skills** | ~1,812 (18 core + 1,794 library) per `manifest.json` `v2.2.8` |
+| **Total skills** | 1,795 (18 core + 1,777 library) per `manifest.json` `v2.3.1` |
 | **Storage** | `skills/<kebab-name>/` — one directory per skill |
 | **Canonical ID** | the kebab-case directory name (see [policy](Manifest-and-Registry#canonical-id-policy)) |
-| **Aliases** | ~214 legacy/display names mapped in `compatibility_aliases.json` |
+| **Aliases** | [Current compatibility aliases](https://github.com/onfire7777/universal-ai-skills-library/blob/main/docs/compatibility_aliases.json) |
 
-**Core vs library:** 18 *core* skills are always available (e.g. `skill-creator`, `prompt-engineer`, `model-selector`, `universal-ai-skills`, `multi-model-oracle`). The remaining ~1,794 *library* skills are indexed and loaded on demand.
+**Core vs library:** 18 *core* skills are always available (e.g. `skill-creator`, `prompt-engineer`, `model-selector`, `universal-ai-skills`, `multi-model-oracle`). The remaining 1,777 *library* skills are indexed and loaded on demand.
+
+---
+
+## Latest skill sources
+
+Run `skill-router skills source <name>` to see the current upstream source
+and the reviewed library copy. The upstream link follows the repository's
+default branch. Skills without an active upstream path link to the library's
+`main` branch. The command accepts canonical and legacy skill names.
+
+Run `skill-router skills bundle <name>` to list the installed files. MCP clients
+get the same links from `skill_bundle`. The [source status report](https://github.com/onfire7777/universal-ai-skills-library/blob/main/docs/SKILL_SOURCE_STATUS.md)
+records reviewed updates and intentionally retained variants.
 
 ---
 
@@ -103,7 +116,7 @@ Incoming skills from many sources are normalized into one consistent corpus. The
 4. **Detect missing metadata** — flag skills lacking a valid `SKILL.md`.
 5. **Map aliases** — preserve old/display names as lookup aliases.
 
-A documented normalization run took **849 input folders → 773 skills** (76 dropped); the corpus has since grown to ~1,812 through further integration. `manifest.json` is the authority for the current count.
+A documented normalization run took **849 input folders → 773 skills** (76 dropped); the corpus has since grown to 1,795 through further integration. `manifest.json` is the authority for the current count.
 
 ---
 

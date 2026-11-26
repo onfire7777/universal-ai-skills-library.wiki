@@ -27,6 +27,8 @@ These are the commands you'll use day to day.
 |---|---|
 | `skill-router skill search <query>` | Rank skills against a free-text query. |
 | `skill-router skill <name>` | Load (hydrate) one skill — prints its `SKILL.md`. (`skill` is an alias of `skills`.) |
+| `skill-router skills source <name>` | Open the latest upstream source or reviewed library copy. |
+| `skill-router skills bundle <name>` | List files and source links for a skill. |
 | `skill-router skills list` | List all skills in the corpus. |
 | `skill-router skills validate-manifest` | Validate that the manifest matches the corpus. |
 | `skill-router route "<prompt>"` | Decide the single best skill for a prompt. |
@@ -71,7 +73,7 @@ Notable flags include `--faithful`, `--optimize`, and `--repo` for pointing at a
 skill-router serve
 ```
 
-Runs `skill-router` as a **Model Context Protocol** server over stdio (JSON-RPC 2.0). It exposes four tools — `route`, `search_skills`, `load_skill`, `compose` — backed by the same engine as the CLI. Full details and client wiring on the [MCP Server](MCP-Server) page.
+Runs `skill-router` as a **Model Context Protocol** server over stdio (JSON-RPC 2.0). It supports the current stateless MCP protocol and legacy handshakes. Its five tools are `route`, `search_skills`, `load_skill`, `skill_bundle`, and `compose`. Full details and client wiring on the [MCP Server](MCP-Server) page.
 
 On Windows there is an additional `skill-router mcp` command group (`status`, `start`, `stop`, `restart`, `logs`, `watchdog`, `setup`) that manages the bridge as a managed process.
 

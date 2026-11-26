@@ -57,7 +57,7 @@ UASL deliberately defaults to the lightest mode. You almost never need to copy t
 |---|---|---|
 | **Wrapper install** | Installs a small `universal-ai-skills` skill that calls `skill-router`. Context-efficient; the corpus stays in one place. | ✅ Yes |
 | **Selected-skill install** | Copies only specific skills into an agent root. For offline or CLI-only agents. | No |
-| **Full-copy install** | Copies/links all ~1,812 skills into an agent root. Requires explicit `--full-copy`. | No (explicit) |
+| **Full-copy install** | Copies/links all 1,795 skills into an agent root. Requires explicit `--full-copy`. | No (explicit) |
 
 ```bash
 skill-router sync installed                                   # wrapper to all detected roots

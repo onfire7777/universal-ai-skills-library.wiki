@@ -14,13 +14,13 @@ A machine-readable catalog of the whole corpus. The router scores prompts agains
 
 | Key | Meaning |
 |---|---|
-| `version` | Schema/catalog version — currently `2.2.8`. |
-| `generated` | Generation date — `2026-05-15`. |
+| `version` | Schema/catalog version — currently `2.3.1`. |
+| `generated` | Generation date — `2026-11-25`. |
 | `description` | Human description of the catalog. |
 | `canonical_id_policy` | The kebab-case ID rule (below). |
 | `core_skills` | Array of the 18 core skills. |
-| `library_skills` | Array of the ~1,794 library skills. |
-| `total_skills` | `1812`. |
+| `library_skills` | Array of the 1,777 library skills. |
+| `total_skills` | `1795`. |
 | `alias_count` | Number of legacy aliases. |
 | `routing` | Routing config: `primary_access`, `compatibility_access`, `search`, `list`. |
 
