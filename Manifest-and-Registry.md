@@ -14,7 +14,7 @@ A machine-readable catalog of the whole corpus. Simple preflight uses compact me
 
 | Key | Meaning |
 |---|---|
-| `version` | Catalog version — currently `2.4.0`. |
+| `version` | Catalog version — currently `2.5.0`. |
 | `generated` | Generation date — `2026-11-25`. |
 | `description` | Human description of the catalog. |
 | `canonical_id_policy` | The kebab-case ID rule (below). |

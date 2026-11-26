@@ -17,7 +17,7 @@ A deterministic [preflight](Architecture#stage-2--route--preflight-deterministic
 No. Preflight routing is **hermetic** — it makes its decision with no network calls, which is why it's fast and reproducible. See [Performance](Performance-and-Benchmarks).
 
 ### How many skills are there?
-1,795 per `manifest.json` `v2.4.0` (18 core + 1,777 library). The manifest is the authority for the live count. See [Skills Corpus](Skills-Corpus).
+1,795 per `manifest.json` `v2.5.0` (18 core + 1,777 library). The manifest is the authority for the live count. See [Skills Corpus](Skills-Corpus).
 
 ### Which AI agents are supported?
 30+, across three layers (skill-root wrapper, repo-instruction, hosted/MCP) — Claude Code, Codex, Cursor, Hermes, Paperclip, OpenCode, Gemini CLI, Kiro, Continue, Windsurf, Cline, Aider, OpenHands, Copilot, and more. Run `skill-router sync matrix` for your machine. See [Agent Support Matrix](Agent-Support-Matrix).

@@ -13,7 +13,7 @@ Source: [`skill-router-cli/`](https://github.com/onfire7777/universal-ai-skills-
 | **Binary** | `skill-router` |
 | **Module** | `github.com/onfire7777/universal-ai-skills-library/skill-router-cli` |
 | **Language** | Go (`go 1.26.0`, toolchain `go1.27.4`) |
-| **Version** | `2.4.0` (matches the catalog) |
+| **Version** | `2.5.0` (matches the catalog) |
 | **Dependencies** | [`spf13/cobra`](https://github.com/spf13/cobra) (command framework) · [`fatih/color`](https://github.com/fatih/color) (terminal output) — intentionally minimal |
 | **Build** | `make build` / `go build ./...` |
 
@@ -174,3 +174,19 @@ make parity          # prove byte-identical output vs the legacy Node generator
 - [Manifest & Registry](Manifest-and-Registry) — the contract the CLI reads/writes
 - [Installation & Setup](Installation-and-Setup) — getting the binary on your PATH
 - [Testing & CI](Testing-and-CI) — eval harness and parity gate
+
+## Specific workflow requirements
+
+A requirement can name its target object, action, platform, format and required verification method. The planner gives the source line that supports each matched detail. An agent can also list the outcomes it will demonstrate. During review, each named outcome receives its own status and observed evidence. The same request and review work through the CLI and MCP. [Workflow planning guide](https://github.com/onfire7777/universal-ai-skills-library/blob/main/docs/WORKFLOW_PLANNING.md)
+
+The [workflow breadth suite](https://github.com/onfire7777/universal-ai-skills-library/tree/main/tests/workflow-eval/breadth) evaluates plain-language, structured and detailed requests across 24 scenarios. [Execution fixtures](https://github.com/onfire7777/universal-ai-skills-library/tree/main/tests/workflow-eval/execution) run actual document, data and software checks.
+
+### Version 2.5.0 coverage results
+
+| Input | Requirements supported by a source | Families with a supported operation | Four-step workflows fully covered | Selected contributions supported by a benchmark criterion |
+| --- | --- | --- | --- | --- |
+| Plain-language request | 47/55 | 17/18 | 2/4 | 55/100 |
+| Separate requirements | 48/55 | 17/18 | 3/4 | 61/89 |
+| Requirements with object, action, format or other details | 50/55 | 18/18 | 2/4 | 58/81 |
+
+All three modes correctly handled both catalog gaps. The frozen reference build covered 26 of 55 requirements from plain language and 36 of 55 from separate requirements. The release also passed independent execution tests for CSV reconciliation into a Word report, a software regression and keyboard navigation. [Release validation](https://github.com/onfire7777/universal-ai-skills-library/actions/runs/45736495357)

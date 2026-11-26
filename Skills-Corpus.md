@@ -10,8 +10,8 @@ Source docs: [`docs/NORMALIZATION_REPORT.md`](https://github.com/onfire7777/univ
 
 | | |
 |---|---|
-| **Total skills** | 1,795 (18 core + 1,777 library) per `manifest.json` `v2.4.0` |
-| **Bundle files** | 8,126 tracked files across the canonical directories in v2.4.0 |
+| **Total skills** | 1,795 (18 core + 1,777 library) per `manifest.json` `v2.5.0` |
+| **Bundle files** | 8,126 tracked files across the canonical directories in v2.5.0 |
 | **Storage** | `skills/<kebab-name>/` — one directory per skill |
 | **Canonical ID** | the kebab-case directory name (see [policy](Manifest-and-Registry#canonical-id-policy)) |
 | **Aliases** | [Current compatibility aliases](https://github.com/onfire7777/universal-ai-skills-library/blob/main/docs/compatibility_aliases.json) |

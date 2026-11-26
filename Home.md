@@ -7,7 +7,7 @@ The Universal AI Skills Library (UASL) is a **router-first skill system** that l
 The full corpus lives once in [`skills/`](Skills-Corpus). Each AI client gets only a compact instruction file or a tiny wrapper that calls the `skill-router` CLI when — and only when — a real user prompt needs a matching skill. No corpus duplication, no context bloat.
 
 > [!NOTE]
-> This wiki documents the repository at its current state on `main`. The skill catalog is generated from [`manifest.json`](Manifest-and-Registry) (catalog version `v2.4.0`). Counts and numbers throughout cite that manifest and the in-repo docs.
+> This wiki documents the repository at its current state on `main`. The skill catalog is generated from [`manifest.json`](Manifest-and-Registry) (catalog version `v2.5.0`). Counts and numbers throughout cite that manifest and the in-repo docs.
 
 ---
 
@@ -53,7 +53,7 @@ For example, a dashboard refresh can use project brand rules, an interface-editi
 | **Skills** | 1,795 (18 core + 1,777 library) |
 | **Canonical bundle files** | 8,126 entrypoints, references, scripts, templates and other assets |
 | **Router** | `skill-router` — a single Go CLI (also speaks MCP) |
-| **Contract surface** | [`manifest.json`](Manifest-and-Registry) (`v2.4.0`) |
+| **Contract surface** | [`manifest.json`](Manifest-and-Registry) (`v2.5.0`) |
 | **Architecture** | Router-first, three decoupled layers: Router · Corpus · Registry |
 | **Supported clients** | 30+ AI agents & IDE tools — [see the matrix](Agent-Support-Matrix) |
 | **Install** | `bash install.sh` (macOS/Linux/WSL) · `.\install.ps1` (Windows) |
