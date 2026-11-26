@@ -1,6 +1,6 @@
 # Manifest & Registry
 
-`manifest.json` is the **single contract** between the [corpus](Skills-Corpus) and the [router](Skill-Router-CLI). It is generated — never hand-edited — and CI enforces that the committed copy matches what the generator produces.
+`manifest.json` is the **catalog contract** between the [corpus](Skills-Corpus) and the [router](Skill-Router-CLI). It is generated — never hand-edited — and CI enforces that the committed copy matches what the generator produces.
 
 Source: [`manifest.json`](https://github.com/onfire7777/universal-ai-skills-library/blob/main/manifest.json) · [`scripts/registry/`](https://github.com/onfire7777/universal-ai-skills-library/tree/main/scripts/registry) · [`schemas/`](https://github.com/onfire7777/universal-ai-skills-library/tree/main/schemas)
 
@@ -8,13 +8,13 @@ Source: [`manifest.json`](https://github.com/onfire7777/universal-ai-skills-libr
 
 ## What the manifest is
 
-A machine-readable catalog of the whole corpus. The router scores prompts against this compact index instead of reading every `SKILL.md`, which is what keeps routing fast (see [Performance](Performance-and-Benchmarks)).
+A machine-readable catalog of the whole corpus. Simple preflight uses compact metadata. Workflow planning uses an additional local index derived from each canonical bundle’s files and sections. [Workflow planning](https://github.com/onfire7777/universal-ai-skills-library/blob/main/docs/WORKFLOW_PLANNING.md).
 
 ### Top-level keys
 
 | Key | Meaning |
 |---|---|
-| `version` | Schema/catalog version — currently `2.3.1`. |
+| `version` | Catalog version — currently `2.4.0`. |
 | `generated` | Generation date — `2026-11-25`. |
 | `description` | Human description of the catalog. |
 | `canonical_id_policy` | The kebab-case ID rule (below). |

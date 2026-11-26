@@ -73,14 +73,14 @@ The point of UASL is that your agent calls the router automatically. The univers
 
 1. On a real user prompt, run
    `skill-router preflight --hook-event UserPromptSubmit --json "<prompt>"`.
-2. If the decision is **`route`**, load one skill with `skill-router skill <name>`.
-3. If **`ambiguous`**, let the host AI pick from the listed candidates.
-4. If **`no_route`**, continue normally.
+2. For a single requirement, confirm a relevant candidate and load its full entrypoint with `skill-router skill <name>`.
+3. For several deliverables, constraints or checks, specify each requirement to `workflow_plan` even when preflight only covers part of the task. Load each stage and review the observed evidence. [Workflow planning](https://github.com/onfire7777/universal-ai-skills-library/blob/main/docs/WORKFLOW_PLANNING.md).
 
 To install the compact wrapper into every detected client:
 
 ```bash
-skill-router sync installed     # wrapper-only, safe
+skill-router sync codex         # Codex workflow adapter, prompt hook and MCP
+skill-router sync installed     # compact wrappers in detected skill roots
 skill-router sync matrix        # preview what's detected (read-only)
 ```
 

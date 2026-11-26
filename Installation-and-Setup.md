@@ -15,8 +15,9 @@ Builds `skill-router` from Go source and installs it to a platform-detected bin 
 | Flag | Effect |
 |---|---|
 | `--bin-dir <dir>` | Where to install the binary. |
-| `--copy-skills` | Copy skills into a target root (selected/full mode). |
-| `--sync-codex` / `--sync-claude` / `--sync-paperclip` | Sync the wrapper for a specific client. |
+| `--copy-skills <dir>` | Export the full corpus to the specified directory. |
+| `--sync-codex` | Install the Codex workflow adapter, prompt hook and MCP registration when available. |
+| `--sync-claude` / `--sync-paperclip` | Sync the wrapper for the named client. |
 | `--skip-validate` | Skip post-install validation. |
 
 ```bash
@@ -62,8 +63,8 @@ UASL deliberately defaults to the lightest mode. You almost never need to copy t
 ```bash
 skill-router sync installed                                   # wrapper to all detected roots
 skill-router sync matrix                                      # preview detection (read-only)
-skill-router skills install --target ~/.codex/skills          # selected skills
-skill-router skills install --target ~/.codex/skills --full-copy   # explicit full copy
+skill-router skills install brand --target ~/.codex/skills    # install a complete selected bundle
+skill-router sync codex                                       # Codex instructions, wrapper, hook and MCP
 ```
 
 ---
@@ -98,11 +99,13 @@ The Windows stack layout:
 Every client receives the **same** policy contract, differing only in file location/format:
 
 1. Run `skill-router preflight --json "<prompt>"` only for real prompts.
-2. Load exactly one matching skill via `skill-router skill <name>`.
+2. For one requirement, load a clearly matching candidate with `skill-router skill <name>`. For multi-part work, use `workflow_plan`, load the relevant stages and review evidence. [Workflow planning](https://github.com/onfire7777/universal-ai-skills-library/blob/main/docs/WORKFLOW_PLANNING.md).
 3. Search with `skill-router skill search <query>` when the name is unknown.
 4. Use the memory wrappers (`Save-UniversalAIMemory` / `Search-UniversalAIMemory`) for durable context.
 5. Keep [Context Mode](Sources-and-Integrations) for context-window protection (not durable memory).
 6. **Never** copy the full corpus, MCP manifests, or secrets into client roots.
+
+Codex sync preserves other instructions, hooks and MCP registrations, including Mnemosyne. Use Codex hook review on a fresh profile. Use `skill-router sync codex --mcp=false` for CLI-only wiring.
 
 Representative client config locations (Windows stack):
 

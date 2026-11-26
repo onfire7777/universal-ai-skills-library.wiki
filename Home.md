@@ -7,7 +7,7 @@ The Universal AI Skills Library (UASL) is a **router-first skill system** that l
 The full corpus lives once in [`skills/`](Skills-Corpus). Each AI client gets only a compact instruction file or a tiny wrapper that calls the `skill-router` CLI when — and only when — a real user prompt needs a matching skill. No corpus duplication, no context bloat.
 
 > [!NOTE]
-> This wiki documents the repository at its current state on `main`. The skill catalog is generated from [`manifest.json`](Manifest-and-Registry) (schema `v2.3.1`). Counts and numbers throughout cite that manifest and the in-repo docs.
+> This wiki documents the repository at its current state on `main`. The skill catalog is generated from [`manifest.json`](Manifest-and-Registry) (catalog version `v2.4.0`). Counts and numbers throughout cite that manifest and the in-repo docs.
 
 ---
 
@@ -16,7 +16,7 @@ The full corpus lives once in [`skills/`](Skills-Corpus). Each AI client gets on
 | Problem | How UASL solves it |
 |---|---|
 | Every AI client wants skills in a different directory. | Compact per-client adapters all point back to one canonical router + corpus. |
-| Large skill libraries bloat the model's context window. | Deterministic **preflight** decides if any skill is needed, then loads *exactly one*. |
+| Large skill libraries bloat the model's context window. | Use preflight for a single requirement and load one planned stage at a time for multi-part work. |
 | Local AI stacks drift across Hermes, Paperclip, Codex, Claude, IDE tools. | Portable model/memory/routing/adapter config lives in repo-owned templates. |
 | Public repos can leak machine state or secrets. | Public-safe defaults, ignored local state, validation scripts, release audit. |
 
@@ -26,21 +26,12 @@ The design intent, in the project's own words: this is **"not a bundle to paste;
 
 ## How it works (30-second tour)
 
-```
-User prompt
-   │
-   ▼
-skill-router preflight ──►  route?  ──► load exactly one skill  ──►  host AI uses it
-   (deterministic,          ├─ ambiguous ──► host AI picks from candidates
-    no extra LLM call)       └─ no_route  ──► continue normally
-```
+1. The host checks the current user prompt. For one requirement, it can load a clearly matching skill with `skill-router skill <name>`.
+2. For multiple deliverables, constraints or checks, the host calls `workflow_plan` and identifies each requirement separately. Several skills can contribute to the same stage.
+3. `workflow_load` supplies a stage’s full skill instructions and supporting files. The host applies them and records what it observed.
+4. `workflow_review` reports which elements have supporting evidence and which requirements still need work.
 
-1. A user-prompt hook runs `skill-router preflight --hook-event UserPromptSubmit --json "<prompt>"`.
-2. If the decision is **`route`**, the host loads one skill via `skill-router skill <name>`.
-3. If **`ambiguous`**, the host AI chooses from the listed candidates.
-4. If **`no_route`**, nothing is loaded and the agent proceeds normally.
-
-See [Architecture](Architecture) for the full search → route → load pipeline.
+For example, a dashboard refresh can use project brand rules, an interface-editing workflow and a keyboard-focus test. The host runs the test and records its result. [Workflow planning](https://github.com/onfire7777/universal-ai-skills-library/blob/main/docs/WORKFLOW_PLANNING.md).
 
 ---
 
@@ -60,8 +51,9 @@ See [Architecture](Architecture) for the full search → route → load pipeline
 | | |
 |---|---|
 | **Skills** | 1,795 (18 core + 1,777 library) |
+| **Canonical bundle files** | 8,126 entrypoints, references, scripts, templates and other assets |
 | **Router** | `skill-router` — a single Go CLI (also speaks MCP) |
-| **Contract surface** | [`manifest.json`](Manifest-and-Registry) (`v2.3.1`) |
+| **Contract surface** | [`manifest.json`](Manifest-and-Registry) (`v2.4.0`) |
 | **Architecture** | Router-first, three decoupled layers: Router · Corpus · Registry |
 | **Supported clients** | 30+ AI agents & IDE tools — [see the matrix](Agent-Support-Matrix) |
 | **Install** | `bash install.sh` (macOS/Linux/WSL) · `.\install.ps1` (Windows) |
@@ -74,9 +66,9 @@ See [Architecture](Architecture) for the full search → route → load pipeline
 
 UASL keeps three concerns strictly separated (see [Architecture](Architecture)):
 
-1. **Router** — the `skill-router` Go CLI. Owns *no* skill content. Resolves prompts to skills through the manifest.
+1. **Router** — the `skill-router` Go CLI. Owns *no* skill content. Uses the manifest for preflight and the local section index for workflow planning.
 2. **Corpus** — [`skills/`](Skills-Corpus). Knows nothing about the router; it is just normalized skill directories.
-3. **Registry** — [`manifest.json`](Manifest-and-Registry). The only contract between the two, regenerated deterministically by `scripts/registry/`.
+3. **Registry** — [`manifest.json`](Manifest-and-Registry). Identifies canonical bundles and aliases. Workflow planning indexes the files in those bundles.
 
 This decoupling is what makes the same corpus usable from any client and what enables the in-progress [Node → Go migration](Node-to-Go-Migration) to swap the router implementation with byte-for-byte identical output.
 

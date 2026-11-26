@@ -12,8 +12,8 @@ Source: [`skill-router-cli/`](https://github.com/onfire7777/universal-ai-skills-
 |---|---|
 | **Binary** | `skill-router` |
 | **Module** | `github.com/onfire7777/universal-ai-skills-library/skill-router-cli` |
-| **Language** | Go (`go 1.25.0`, toolchain `1.26.x`) |
-| **Version** | `2.2.8` (matches the manifest) |
+| **Language** | Go (`go 1.26.0`, toolchain `go1.27.4`) |
+| **Version** | `2.4.0` (matches the catalog) |
 | **Dependencies** | [`spf13/cobra`](https://github.com/spf13/cobra) (command framework) · [`fatih/color`](https://github.com/fatih/color) (terminal output) — intentionally minimal |
 | **Build** | `make build` / `go build ./...` |
 
@@ -27,7 +27,7 @@ These are the commands you'll use day to day.
 |---|---|
 | `skill-router skill search <query>` | Rank skills against a free-text query. |
 | `skill-router skill <name>` | Load (hydrate) one skill — prints its `SKILL.md`. (`skill` is an alias of `skills`.) |
-| `skill-router skills source <name>` | Open the latest upstream source or reviewed library copy. |
+| `skill-router skills source <name>` | Display current source links for the upstream and reviewed library copy. |
 | `skill-router skills bundle <name>` | List files and source links for a skill. |
 | `skill-router skills list` | List all skills in the corpus. |
 | `skill-router skills validate-manifest` | Validate that the manifest matches the corpus. |
@@ -35,8 +35,13 @@ These are the commands you'll use day to day.
 | `skill-router route --explain "<prompt>"` | Same, but show the scoring rationale. |
 | `skill-router preflight --json "<prompt>"` | Deterministic route / ambiguous / no_route decision as JSON. |
 | `skill-router preflight --hook-event UserPromptSubmit --json "<prompt>"` | Preflight wired for a user-prompt hook. |
-| `skill-router compose "<goal>"` | Build a working set / multi-step plan of skills. |
-| `skill-router compose --pipeline "<goal>"` | Emit an ordered multi-step **DAG** pipeline (Phase 4). |
+| `skill-router skills compose "<goal>"` | Build a working set / multi-step plan of skills. |
+| `skill-router skills compose --pipeline "<goal>"` | Return legacy steps and edges plus a requirement plan for multi-part requests. |
+| `skill-router skills workflow index --inventory` | Inspect corpus counts, file paths and SHA-256 digests. |
+| `skill-router skills workflow plan -- "<prompt>"` | Plan and order contributions for the task. |
+| `skill-router skills workflow search --request search.json` | Find indexed sections for a requirement. |
+| `skill-router skills workflow load --request load.json` | Load a stage or contribution, or request a compact manifest. |
+| `skill-router skills workflow review --request review.json` | Check host-recorded evidence and outstanding work. |
 
 ### The preflight contract
 
@@ -48,7 +53,7 @@ These are the commands you'll use day to day.
 | `ambiguous` | Several candidates | Host AI picks from the list |
 | `no_route` | Nothing relevant | Continue normally |
 
-This is the mechanism behind UASL's "load exactly one relevant skill when needed" promise. See [Architecture](Architecture#the-router-first-pipeline-search--route--load).
+For multi-part tasks, the host identifies each requirement and uses `skills workflow plan` even if preflight suggests one skill or returns no match. See [Workflow planning](https://github.com/onfire7777/universal-ai-skills-library/blob/main/docs/WORKFLOW_PLANNING.md) for exact request shapes.
 
 ---
 
@@ -73,7 +78,7 @@ Notable flags include `--faithful`, `--optimize`, and `--repo` for pointing at a
 skill-router serve
 ```
 
-Runs `skill-router` as a **Model Context Protocol** server over stdio (JSON-RPC 2.0). It supports the current stateless MCP protocol and legacy handshakes. Its five tools are `route`, `search_skills`, `load_skill`, `skill_bundle`, and `compose`. Full details and client wiring on the [MCP Server](MCP-Server) page.
+Runs `skill-router` as a **Model Context Protocol** server over stdio (JSON-RPC 2.0). It supports the current stateless MCP protocol and legacy handshakes. Its nine tools cover routing, search, full bundle access, composition, and the four workflow operations. Full details and client wiring on the [MCP Server](MCP-Server) page.
 
 On Windows there is an additional `skill-router mcp` command group (`status`, `start`, `stop`, `restart`, `logs`, `watchdog`, `setup`) that manages the bridge as a managed process.
 
@@ -141,7 +146,7 @@ Beyond lexical matching, the engine includes:
 - **Semantic routing** — optional offline int8 embeddings (Ollama-backed or built-in), enabled via `SKILL_ROUTER_SEMANTIC`.
 - **Reranker** — a feedback-trained model that improves ranking over time; it plugs into the single engine seam rather than forking a second routing path.
 - **Telemetry & eval** — decision records feed the routing-eval harness (P@1 / MRR / Recall@5). See [Testing & CI](Testing-and-CI).
-- **Compose / DAG** — `compose --pipeline` decomposes a goal into an ordered capability pipeline (the Phase-4 multi-step feature).
+- **Compose / DAG** — `skills compose --pipeline` retains the original capability steps and adds the section-level requirement plan for multi-part work.
 
 ---
 

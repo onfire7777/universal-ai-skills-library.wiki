@@ -1,6 +1,6 @@
 # Architecture
 
-UASL is built on one organizing idea: **the router, the corpus, and the registry are three independent things, connected only through a generated contract.** This page explains the V2 router-first model, the decoupling that makes it work, and the runtime data flow.
+UASL is built on one organizing idea: **the router, the corpus, and the registry are three layers. The manifest identifies the canonical bundles whose contents are indexed for workflow planning.** This page explains the V2 router-first model, the decoupling that makes it work, and the runtime data flow.
 
 Source docs: [`docs/ARCHITECTURE_V2.md`](https://github.com/onfire7777/universal-ai-skills-library/blob/main/docs/ARCHITECTURE_V2.md) · [`docs/ARCHITECTURE-decoupling.md`](https://github.com/onfire7777/universal-ai-skills-library/blob/main/docs/ARCHITECTURE-decoupling.md) · [`docs/DESIGN_AND_MESSAGING.md`](https://github.com/onfire7777/universal-ai-skills-library/blob/main/docs/DESIGN_AND_MESSAGING.md)
 
@@ -19,7 +19,7 @@ Source docs: [`docs/ARCHITECTURE_V2.md`](https://github.com/onfire7777/universal
 │  ROUTER  —  skill-router (Go CLI + MCP server)                │
 │  owns NO skill content; resolves prompts → skills             │
 └───────────────────────────┬──────────────────────────────────┘
-                            │ reads the only contract
+                            │ reads catalog and section index
                             ▼
 ┌──────────────────────────────────────────────────────────────┐
 │  REGISTRY  —  manifest.json   (generated, deterministic)     │
@@ -34,27 +34,32 @@ Source docs: [`docs/ARCHITECTURE_V2.md`](https://github.com/onfire7777/universal
 
 | Layer | Lives in | Responsibility | Knows about |
 |---|---|---|---|
-| **Router** | `skill-router-cli/` | Score prompts, preflight, load skills, serve MCP | The registry only |
+| **Router** | `skill-router-cli/` | Score prompts, preflight, load skills, serve MCP | Manifest and canonical bundle files |
 | **Registry** | `manifest.json` (+ `docs/build_manifest.json`) | Machine-readable index of every skill | Nothing — it is data |
 | **Corpus** | `skills/` | Hold the actual skill content | Nothing |
 
-Because the corpus knows nothing about the router and the router only reads the registry, you can: regenerate the registry without touching skills, swap the router implementation (see [Node → Go](Node-to-Go-Migration)) without touching the corpus, and point any client at the same canonical corpus instead of duplicating it.
+The registry and local section index are derived from the corpus. You can regenerate the registry without touching skills, swap the router implementation (see [Node → Go](Node-to-Go-Migration)) without touching the corpus, and point any client at the same canonical corpus instead of duplicating it.
 
 ---
 
 ## The router-first pipeline: search → route → load
 
-The V2 engine exposes **four canonical verbs**, all served by one internal engine (`skillservice`) regardless of whether they're reached via the CLI or the MCP server:
+The CLI and MCP server call the same internal engine (`skillservice`). The MCP server exposes nine tools.
 
 | Verb | What it does |
 |---|---|
 | **`route`** | Given a prompt, decide whether a skill is needed and which one (`route` / `ambiguous` / `no_route`). |
 | **`search_skills`** | Rank skills against a query using manifest metadata (names, descriptions, aliases, tags). |
-| **`load_skill`** | Hydrate one skill — return its `SKILL.md` body and referenced files. |
-| **`compose`** | Build a multi-step plan that chains skills (the Phase-4 DAG / pipeline feature). |
+| **`load_skill`** | Read the full `SKILL.md` or a named UTF-8 bundle file. |
+| **`compose`** | Assemble a working set or return a requirement plan alongside the original pipeline steps. |
+| **`skill_bundle`** | List a named bundle’s files and current source links. |
+| **`workflow_search`** | Search indexed sections for a requirement in its task context. |
+| **`workflow_plan`** | Choose contributions for each stage, honoring explicit skills and dependencies. |
+| **`workflow_load`** | Read full skills and relevant assets for a stage or one contribution. |
+| **`workflow_review`** | Evaluate reported evidence and identify outstanding work. |
 
 ### Stage 1 — Search (metadata only)
-Ranking happens against the **registry**, not the raw corpus. The router never has to read 1,800 `SKILL.md` files to answer "what's relevant?" — it scores against the compact manifest. This is what keeps routing fast (see [Performance](Performance-and-Benchmarks)).
+Simple routing scores the compact manifest. The workflow path indexes canonical bundle files and searches distinct source sections for each requirement. It validates revisions and reuses cached index data for unchanged bundles. This is what keeps routing fast (see [Performance](Performance-and-Benchmarks)).
 
 ### Stage 2 — Route / preflight (deterministic decision)
 `preflight` makes a **deterministic decision with no secondary LLM call**. It returns one of:
@@ -65,7 +70,7 @@ Ranking happens against the **registry**, not the raw corpus. The router never h
 The host AI provides the final sanity check, but the *decision* is computed, not delegated to another model. That determinism is the core of the "preflight-route" promise.
 
 ### Stage 3 — Load (hydration)
-Only after a route is confirmed does `load_skill` read the chosen skill's `SKILL.md` (and any `references/`, `scripts/`, `resources/`) into context. Exactly one skill, exactly when needed.
+On a simple route, `load_skill` reads the selected entrypoint or named file. For multi-part work `workflow_load` reads full skill bodies and checked supporting assets for the selected stage. The host records actual decisions, artifacts and test outcomes, then calls `workflow_review`. [Workflow planning](https://github.com/onfire7777/universal-ai-skills-library/blob/main/docs/WORKFLOW_PLANNING.md).
 
 ---
 
@@ -74,8 +79,8 @@ Only after a route is confirmed does `load_skill` read the chosen skill's `SKILL
 The decoupling work (`ARCHITECTURE-decoupling.md`) made each layer resolvable independently:
 
 - **Corpus location is configurable.** The router discovers the manifest and `skills/` through an environment-variable / config-driven resolution hierarchy rather than hard-coded paths — so the same binary works against a dev checkout, an installed stack, or a packaged corpus.
-- **The registry is the single contract surface.** Nothing crosses between router and corpus except `manifest.json`. The generator in `scripts/registry/` emits both `manifest.json` and the slim `docs/build_manifest.json` **in lockstep**, and CI enforces they stay in sync with a `--check` mode.
-- **Adapters are compact and uniform.** Every client receives the *same* policy contract (preflight → load one skill → don't copy the corpus), differing only in file location and format.
+- **The registry identifies canonical bundles.** Workflow indexing reads their source files and caches the derived sections locally. The generator in `scripts/registry/` emits both `manifest.json` and the slim `docs/build_manifest.json` **in lockstep**, and CI enforces they stay in sync with a `--check` mode.
+- **Adapters are compact and uniform.** Every client receives the *same* policy contract (preflight → direct skill load or staged workflow plan → evidence review), differing only in file location and format.
 
 ---
 

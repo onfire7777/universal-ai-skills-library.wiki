@@ -93,7 +93,7 @@ skill-router sync paperclip
 Regardless of layer, the wrapper/instruction encodes the same contract:
 
 1. On a real prompt, run `skill-router preflight --json "<prompt>"`.
-2. Load exactly one matching skill via `skill-router skill <name>`.
+2. For one requirement, load a clearly matching candidate with `skill-router skill <name>`. For multi-part work, use `workflow_plan`, load the relevant stages and review evidence. [Workflow planning](https://github.com/onfire7777/universal-ai-skills-library/blob/main/docs/WORKFLOW_PLANNING.md).
 3. Search with `skill-router skill search <query>` when unsure.
 4. Don't copy the corpus, MCP manifests, or secrets into the client root.
 

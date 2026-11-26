@@ -13,9 +13,9 @@ Source docs: [`docs/PHASE_STATUS.md`](https://github.com/onfire7777/universal-ai
 | **PRE-0** | Baseline corpus + working router | ✅ Stable |
 | **0** | **Foundations** — canonical router verbs, the Go CLI, layer decoupling, the [Node → Go migration](Node-to-Go-Migration), goreleaser packaging, schema + routing-eval harness | ⏳ In progress |
 | **1** | Semantic routing — close the recall gap on paraphrased prompts | Planned |
-| **2** | MCP service — the [MCP server](MCP-Server) surface over the shared engine | Planned / underway |
+| **2** | [MCP server](MCP-Server) over the shared engine | Nine tools available in v2.4.0 |
 | **3** | Feedback loop — telemetry + reranker learning from routing decisions | Planned / underway |
-| **4** | Composition — multi-step [DAG `compose --pipeline`](Skill-Router-CLI#core-routing-commands) | Planned / underway |
+| **4** | Composition and requirement-based [workflow planning](Skill-Router-CLI#core-routing-commands) | Section search, planning, stage loading and evidence review available in v2.4.0 |
 | **5** | Distribution — signed per-skill packages | Planned |
 
 > [!NOTE]

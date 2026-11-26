@@ -10,14 +10,14 @@ Key terms used throughout the Universal AI Skills Library and this wiki.
 | **Corpus** | The set of all skills, stored once under `skills/`. See [Skills Corpus](Skills-Corpus). |
 | **Skill** | A directory `skills/<id>/` containing a `SKILL.md` (+ optional files) that teaches an agent how to do something. |
 | **`SKILL.md`** | The required file in every skill: YAML frontmatter + a markdown body. |
-| **Registry / Manifest** | `manifest.json` — the generated, machine-readable index of the corpus and the only contract between corpus and router. See [Manifest & Registry](Manifest-and-Registry). |
+| **Registry / Manifest** | `manifest.json` — the generated catalog of canonical bundles and aliases. A separate local workflow index records source sections and file revisions. See [Manifest & Registry](Manifest-and-Registry). |
 | **Canonical ID** | A skill's kebab-case top-level directory name; the authoritative identifier. |
 | **Alias** | A legacy or display name that resolves to a canonical ID via `compatibility_aliases.json`. |
 | **Preflight** | The deterministic decision step that returns `route` / `ambiguous` / `no_route` for a prompt, with no extra LLM call. |
 | **Route** | A preflight decision that one skill is a confident match (also the name of the `route` verb/command). |
 | **Ambiguous** | A preflight decision with several candidate skills; the host AI chooses. |
 | **No-route** | A preflight decision that no skill is relevant; the agent proceeds normally. |
-| **Compose / Pipeline** | Building a multi-step plan (DAG) that chains skills — `skill-router compose --pipeline`. |
+| **Compose / Pipeline** | Use `skill-router skills compose --pipeline` for original pipeline steps and a requirement plan on multi-part work. Use `skill-router skills workflow plan` for direct requirement planning. |
 | **`skillservice`** | The internal Go engine both the CLI and the MCP server call — the single routing seam. |
 | **MCP** | Model Context Protocol — the tool-server interface exposed by `skill-router serve`. See [MCP Server](MCP-Server). |
 | **Wrapper / Adapter** | The compact, per-client instruction or skill that calls the router instead of embedding the corpus. |
