@@ -10,13 +10,13 @@ Source docs: [`docs/NORMALIZATION_REPORT.md`](https://github.com/onfire7777/univ
 
 | | |
 |---|---|
-| **Total skills** | 1,795 (18 core + 1,777 library) per `manifest.json` `v2.5.0` |
-| **Bundle files** | 8,126 tracked files across the canonical directories in v2.5.0 |
+| **Total skills** | 1,796 (18 core + 1,778 library) per `manifest.json` `v2.5.1` |
+| **Bundle files** | 8,135 tracked files across the canonical directories in v2.5.1 |
 | **Storage** | `skills/<kebab-name>/` — one directory per skill |
 | **Canonical ID** | the kebab-case directory name (see [policy](Manifest-and-Registry#canonical-id-policy)) |
 | **Aliases** | [Current compatibility aliases](https://github.com/onfire7777/universal-ai-skills-library/blob/main/docs/compatibility_aliases.json) |
 
-**Core vs library:** 18 *core* skills are always available (e.g. `skill-creator`, `prompt-engineer`, `model-selector`, `universal-ai-skills`, `multi-model-oracle`). The remaining 1,777 *library* skills are indexed and loaded on demand.
+**Core vs library:** 18 *core* skills are always available (e.g. `skill-creator`, `prompt-engineer`, `model-selector`, `universal-ai-skills`, `multi-model-oracle`). The remaining 1,778 *library* skills are indexed and loaded on demand.
 
 ---
 
@@ -117,7 +117,7 @@ Incoming skills from many sources are normalized into one consistent corpus. The
 4. **Detect missing metadata** — flag skills lacking a valid `SKILL.md`.
 5. **Map aliases** — preserve old/display names as lookup aliases.
 
-A documented normalization run took **849 input folders → 773 skills** (76 dropped); the corpus has since grown to 1,795 through further integration. `manifest.json` is the authority for the current count.
+A documented normalization run took **849 input folders → 773 skills** (76 dropped); the corpus has since grown to 1,796 through further integration. `manifest.json` is the authority for the current count.
 
 ---
 

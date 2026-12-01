@@ -13,7 +13,7 @@ Source: [`skill-router-cli/`](https://github.com/onfire7777/universal-ai-skills-
 | **Binary** | `skill-router` |
 | **Module** | `github.com/onfire7777/universal-ai-skills-library/skill-router-cli` |
 | **Language** | Go (`go 1.26.0`, toolchain `go1.27.4`) |
-| **Version** | `2.5.0` (matches the catalog) |
+| **Version** | `2.5.1` (matches the catalog) |
 | **Dependencies** | [`spf13/cobra`](https://github.com/spf13/cobra) (command framework) · [`fatih/color`](https://github.com/fatih/color) (terminal output) — intentionally minimal |
 | **Build** | `make build` / `go build ./...` |
 
@@ -180,6 +180,16 @@ make parity          # prove byte-identical output vs the legacy Node generator
 A requirement can name its target object, action, platform, format and required verification method. The planner gives the source line that supports each matched detail. An agent can also list the outcomes it will demonstrate. During review, each named outcome receives its own status and observed evidence. The same request and review work through the CLI and MCP. [Workflow planning guide](https://github.com/onfire7777/universal-ai-skills-library/blob/main/docs/WORKFLOW_PLANNING.md)
 
 The [workflow breadth suite](https://github.com/onfire7777/universal-ai-skills-library/tree/main/tests/workflow-eval/breadth) evaluates plain-language, structured and detailed requests across 24 scenarios. [Execution fixtures](https://github.com/onfire7777/universal-ai-skills-library/tree/main/tests/workflow-eval/execution) run actual document, data and software checks.
+
+### Version 2.5.1 coverage results
+
+| Input | Source-backed operations | Workflow families | Complete original deep workflows | Grounded contributions |
+| --- | ---: | ---: | ---: | ---: |
+| Plain-language request | 55/55 | 18/18 | 4/4 | 66/86 |
+| Separate requirements | 54/55 | 18/18 | 4/4 | 65/77 |
+| Requirements with named facets | 55/55 | 18/18 | 4/4 | 63/75 |
+
+All three modes recognized both catalog gaps. The four additional customer-facing prompts passed. On nine further plain-language workflows, the router selected source-backed methods for all 37 operations and connected all 28 required dependencies. Each case supplied only the user’s ordinary request. Codex independently replayed the cases through the installed MCP server. [Release validation](https://github.com/onfire7777/universal-ai-skills-library/actions/runs/46708106678) · [Coverage fixtures](https://github.com/onfire7777/universal-ai-skills-library/tree/v2.5.1/tests/workflow-eval/breadth)
 
 ### Version 2.5.0 coverage results
 

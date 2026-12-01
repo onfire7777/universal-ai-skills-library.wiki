@@ -5,7 +5,7 @@ Common questions about the Universal AI Skills Library.
 ---
 
 ### What is this, in one sentence?
-A **router-first skill system**: one shared corpus of 1,795 skills, one `skill-router` CLI, and compact per-client wrappers — so any AI agent can search, route, and load skills on demand without copying the corpus. See [Home](Home).
+A **router-first skill system**: one shared corpus of 1,796 skills, one `skill-router` CLI, and compact per-client wrappers — so any AI agent can search, route, and load skills on demand without copying the corpus. See [Home](Home).
 
 ### Why not just paste the skills into my agent?
 That's the model UASL deliberately avoids. Copying the corpus into every client bloats context and causes drift between copies. UASL keeps one canonical corpus. A simple request can use a single skill. For multi-part work the agent loads relevant sections and full bundles one stage at a time. See [Architecture](Architecture).
@@ -17,12 +17,12 @@ A deterministic [preflight](Architecture#stage-2--route--preflight-deterministic
 No. Preflight routing is **hermetic** — it makes its decision with no network calls, which is why it's fast and reproducible. See [Performance](Performance-and-Benchmarks).
 
 ### How many skills are there?
-1,795 per `manifest.json` `v2.5.0` (18 core + 1,777 library). The manifest is the authority for the live count. See [Skills Corpus](Skills-Corpus).
+1,796 per `manifest.json` `v2.5.1` (18 core + 1,778 library). The manifest is the authority for the live count. See [Skills Corpus](Skills-Corpus).
 
 ### Which AI agents are supported?
 30+, across three layers (skill-root wrapper, repo-instruction, hosted/MCP) — Claude Code, Codex, Cursor, Hermes, Paperclip, OpenCode, Gemini CLI, Kiro, Continue, Windsurf, Cline, Aider, OpenHands, Copilot, and more. Run `skill-router sync matrix` for your machine. See [Agent Support Matrix](Agent-Support-Matrix).
 
-### Do I have to copy 1,795 skills onto disk per agent?
+### Do I have to copy 1,796 skills onto disk per agent?
 No — the default is a **wrapper install** (a tiny skill that calls the router). Selected-skill and full-copy modes exist but are opt-in. See [Installation & Setup](Installation-and-Setup#install-modes).
 
 ### What language is the router written in?

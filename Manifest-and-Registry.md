@@ -14,12 +14,12 @@ A machine-readable catalog of the whole corpus. Simple preflight uses compact me
 
 | Key | Meaning |
 |---|---|
-| `version` | Catalog version — currently `2.5.0`. |
+| `version` | Catalog version — currently `2.5.1`. |
 | `generated` | Generation date — `2026-11-25`. |
 | `description` | Human description of the catalog. |
 | `canonical_id_policy` | The kebab-case ID rule (below). |
 | `core_skills` | Array of the 18 core skills. |
-| `library_skills` | Array of the 1,777 library skills. |
+| `library_skills` | Array of the 1,778 library skills. |
 | `total_skills` | `1795`. |
 | `alias_count` | Number of legacy aliases. |
 | `routing` | Routing config: `primary_access`, `compatibility_access`, `search`, `list`. |
